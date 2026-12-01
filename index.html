@@ -113,6 +113,36 @@
   .task.done .task-text{color:var(--ink-soft);text-decoration:line-through}
   .task.done .task-due{text-decoration:line-through}
   .tasks-note{color:var(--ink-soft);font-size:.86rem;margin-top:12px}
+  #userTasks li:first-child .task{border-top:1px solid var(--line);padding-top:12px}
+  .task-del{
+    margin-left:auto;flex:0 0 auto;cursor:pointer;
+    background:none;border:none;color:var(--ink-soft);
+    font-size:1.3rem;line-height:1;padding:2px 8px;
+  }
+  .add-task-btn{
+    width:100%;margin-top:14px;cursor:pointer;font:inherit;
+    font-size:.98rem;font-weight:600;color:var(--accent);
+    background:var(--card);border:1.5px dashed var(--line);border-radius:12px;
+    padding:11px 0;text-align:center;
+  }
+  .task-form{display:grid;gap:10px;margin-top:14px}
+  .task-form[hidden]{display:none}
+  .task-form input{
+    font:inherit;font-size:1rem;color:var(--ink);
+    border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;
+    background:#fff;
+  }
+  .task-form-row{display:flex;gap:10px}
+  .btn-primary{
+    flex:1;cursor:pointer;font:inherit;font-weight:600;
+    background:var(--accent);color:#fff;border:1px solid var(--accent);
+    border-radius:10px;padding:11px 0;
+  }
+  .btn-ghost{
+    cursor:pointer;font:inherit;font-weight:600;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--line);
+    border-radius:10px;padding:11px 16px;
+  }
 
   .stats{
     display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
@@ -264,7 +294,17 @@
           </label>
         </li>
       </ul>
-      <p class="tasks-note">Checks save on this device. Private tasks stay on the private dashboard.</p>
+      <ul class="tasks" id="userTasks"></ul>
+      <button type="button" class="add-task-btn" id="addTaskBtn">+ Add a task</button>
+      <form class="task-form" id="taskForm" hidden>
+        <input type="text" id="taskText" maxlength="120" placeholder="What needs doing?" aria-label="Task">
+        <input type="text" id="taskDue" maxlength="40" placeholder="Due (optional) — e.g. Fri, Dec 5" aria-label="Due (optional)">
+        <div class="task-form-row">
+          <button type="submit" class="btn-primary">Add task</button>
+          <button type="button" class="btn-ghost" id="taskCancel">Cancel</button>
+        </div>
+      </form>
+      <p class="tasks-note">Checks and tasks you add save on this device only — they are never published. Private tasks stay on the private dashboard.</p>
     </section>
   </div>
 
@@ -357,7 +397,7 @@
 
     var state = {};
     try { state = JSON.parse(localStorage.getItem(TASK_KEY) || '{}') || {}; } catch (e) { state = {}; }
-    document.querySelectorAll('input[data-task]').forEach(function (box) {
+    function bindBox(box) {
       var id = box.getAttribute('data-task');
       var label = box.closest('.task');
       function paint() { if (label) label.classList.toggle('done', box.checked); }
@@ -368,7 +408,85 @@
         try { localStorage.setItem(TASK_KEY, JSON.stringify(state)); } catch (e) {}
         paint();
       });
-    });
+    }
+    document.querySelectorAll('input[data-task]').forEach(bindBox);
+
+    var USER_KEY = 'sgd-usertasks-v1';
+    var userTasks = [];
+    try { userTasks = JSON.parse(localStorage.getItem(USER_KEY) || '[]') || []; } catch (e) { userTasks = []; }
+    var list = document.getElementById('userTasks');
+    function saveUser() { try { localStorage.setItem(USER_KEY, JSON.stringify(userTasks)); } catch (e) {} }
+    function renderUser() {
+      if (!list) return;
+      list.innerHTML = '';
+      userTasks.forEach(function (t) {
+        var li = document.createElement('li');
+        var row = document.createElement('div');
+        row.className = 'task';
+        var box = document.createElement('input');
+        box.type = 'checkbox';
+        box.setAttribute('data-task', t.id);
+        var main = document.createElement('span');
+        var txt = document.createElement('span');
+        txt.className = 'task-text';
+        txt.textContent = t.text;
+        main.appendChild(txt);
+        if (t.due) {
+          var due = document.createElement('span');
+          due.className = 'task-due';
+          due.style.display = 'block';
+          due.textContent = t.due;
+          main.appendChild(due);
+        }
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'task-del';
+        del.setAttribute('aria-label', 'Remove this task');
+        del.textContent = '×';
+        del.addEventListener('click', function () {
+          userTasks = userTasks.filter(function (x) { return x.id !== t.id; });
+          delete state[t.id];
+          try { localStorage.setItem(TASK_KEY, JSON.stringify(state)); } catch (e) {}
+          saveUser();
+          renderUser();
+        });
+        row.appendChild(box);
+        row.appendChild(main);
+        row.appendChild(del);
+        li.appendChild(row);
+        list.appendChild(li);
+        bindBox(box);
+      });
+    }
+    renderUser();
+
+    var addBtn = document.getElementById('addTaskBtn');
+    var form = document.getElementById('taskForm');
+    var textIn = document.getElementById('taskText');
+    var dueIn = document.getElementById('taskDue');
+    if (addBtn && form && textIn && dueIn) {
+      addBtn.addEventListener('click', function () {
+        form.hidden = false;
+        addBtn.hidden = true;
+        textIn.focus();
+      });
+      document.getElementById('taskCancel').addEventListener('click', function () {
+        form.hidden = true;
+        addBtn.hidden = false;
+        form.reset();
+      });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = textIn.value.trim();
+        if (!text) { textIn.focus(); return; }
+        userTasks.push({ id: 'u' + Date.now().toString(36), text: text, due: dueIn.value.trim() });
+        saveUser();
+        renderUser();
+        form.reset();
+        form.hidden = true;
+        addBtn.hidden = false;
+      });
+    }
   })();
 </script>
 <script>
