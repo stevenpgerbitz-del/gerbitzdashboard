@@ -49,6 +49,19 @@
     padding:3px 10px;background:var(--card);
   }
 
+  .tabs{display:flex;gap:8px;margin:0 0 16px}
+  .tab{
+    flex:1 1 0;appearance:none;cursor:pointer;
+    font:inherit;font-size:.98rem;font-weight:600;
+    color:var(--ink-soft);background:var(--card);
+    border:1px solid var(--line);border-radius:999px;
+    padding:10px 4px;text-align:center;
+  }
+  .tab[aria-selected="true"]{
+    background:var(--accent);border-color:var(--accent);color:#fff;
+  }
+  .panel[hidden]{display:none}
+
   .card{
     background:var(--card);
     border:1px solid var(--line);
@@ -83,6 +96,23 @@
   .day span{display:block;font-weight:400;color:var(--ink-soft);font-size:.82rem}
   .evt{font-size:1rem}
   .evt .t{color:var(--ink-soft);font-size:.92rem}
+
+  ul.tasks{list-style:none}
+  .task{
+    display:flex;gap:12px;align-items:flex-start;cursor:pointer;
+    padding:12px 0;border-top:1px solid var(--line);
+  }
+  ul.tasks li:first-child .task{border-top:none;padding-top:2px}
+  ul.tasks li:last-child .task{padding-bottom:2px}
+  .task input{
+    flex:0 0 auto;width:22px;height:22px;margin-top:1px;
+    accent-color:var(--accent);cursor:pointer;
+  }
+  .task .task-text{font-size:1.02rem;font-weight:600}
+  .task .task-due{color:var(--ink-soft);font-size:.9rem;font-weight:400;margin-top:1px}
+  .task.done .task-text{color:var(--ink-soft);text-decoration:line-through}
+  .task.done .task-due{text-decoration:line-through}
+  .tasks-note{color:var(--ink-soft);font-size:.86rem;margin-top:12px}
 
   .stats{
     display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
@@ -119,6 +149,7 @@
     header h1{font-size:1.75rem}
     .stats{grid-template-columns:repeat(2,1fr);gap:14px 8px}
     .day{flex-basis:74px}
+    .tab{font-size:.9rem}
   }
   @media (min-width:900px){
     body{padding-top:36px}
@@ -136,91 +167,149 @@
     <span class="stamp">Updated by Milo &middot; Tue Dec 1, 2026</span>
   </header>
 
-  <section class="card" aria-label="Today">
-    <div class="kicker">Today</div>
-    <div class="today-item">
-      <div class="today-dot" aria-hidden="true"></div>
-      <div>
-        <div class="what">Mediacom technician visit</div>
-        <div class="when">Arrival window 8:00&ndash;8:30 AM</div>
-      </div>
-    </div>
-  </section>
+  <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+    <button class="tab" role="tab" id="tab-today" aria-controls="panel-today" aria-selected="true" data-tab="today">Today</button>
+    <button class="tab" role="tab" id="tab-week" aria-controls="panel-week" aria-selected="false" data-tab="week">Week</button>
+    <button class="tab" role="tab" id="tab-tasks" aria-controls="panel-tasks" aria-selected="false" data-tab="tasks">Tasks</button>
+    <button class="tab" role="tab" id="tab-stats" aria-controls="panel-stats" aria-selected="false" data-tab="stats">Stats</button>
+  </nav>
 
-  <section class="card wx" aria-label="Weather">
-    <a class="card-link" href="https://weather.com/weather/today/l/50036">
-      <div class="kicker">Weather &middot; Boone</div>
-      <div class="wx-main">
-        <div class="wx-temp">49&deg;</div>
-        <div class="wx-cond">
-          <div class="what" style="font-size:1.13rem;font-weight:600">Fair &middot; feels 45&deg;</div>
-          <div class="when">Partly cloudy today &middot; High 50&deg; &middot; Low 32&deg;</div>
-          <div class="when">No rain expected</div>
-          <div class="when">Sunrise 7:24 AM &middot; Sunset 4:44 PM &middot; Last Quarter moon</div>
+  <div class="panel" id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+    <section class="card" aria-label="Today">
+      <div class="kicker">Today</div>
+      <div class="today-item">
+        <div class="today-dot" aria-hidden="true"></div>
+        <div>
+          <div class="what">Mediacom technician visit</div>
+          <div class="when">Arrival window 8:00&ndash;8:30 AM</div>
         </div>
       </div>
-      <div class="a2k-link" style="margin-top:12px">Detailed forecast &rarr;</div>
-    </a>
-  </section>
+    </section>
 
-  <section class="card" aria-label="This week">
-    <div class="kicker">This Week</div>
-    <ul class="week">
-      <li>
-        <div class="day">Thu<span>Dec 3</span></div>
-        <div class="evt">Appointment in Ames <span class="t">&middot; 3:15 PM</span></div>
-      </li>
-      <li>
-        <div class="day">Fri<span>Dec 4</span></div>
-        <div class="evt">Beer &amp; Carols &mdash; Torrent Brewing, Ames <span class="t">&middot; 6:30 PM</span></div>
-      </li>
-      <li>
-        <div class="day">Wed<span>Dec 9</span></div>
-        <div class="evt">Return old phone to T-Mobile <span class="t">&middot; deadline</span></div>
-      </li>
-    </ul>
-  </section>
+    <section class="card wx" aria-label="Weather">
+      <a class="card-link" href="https://weather.com/weather/today/l/50036">
+        <div class="kicker">Weather &middot; Boone</div>
+        <div class="wx-main">
+          <div class="wx-temp">49&deg;</div>
+          <div class="wx-cond">
+            <div class="what" style="font-size:1.13rem;font-weight:600">Fair &middot; feels 45&deg;</div>
+            <div class="when">Partly cloudy today &middot; High 50&deg; &middot; Low 32&deg;</div>
+            <div class="when">No rain expected</div>
+            <div class="when">Sunrise 7:24 AM &middot; Sunset 4:44 PM &middot; Last Quarter moon</div>
+          </div>
+        </div>
+        <div class="a2k-link" style="margin-top:12px">Detailed forecast &rarr;</div>
+      </a>
+    </section>
+  </div>
 
-  <section class="card" aria-label="Addicted to Karaoke">
-    <div class="kicker">Addicted to Karaoke</div>
-    <div class="stats">
-      <div class="stat"><div class="num">162</div><div class="lbl">Venues</div></div>
-      <div class="stat"><div class="num">10</div><div class="lbl">Members</div></div>
-      <div class="stat"><div class="num">27</div><div class="lbl">Events</div></div>
-      <div class="stat"><div class="num">1</div><div class="lbl">Review</div></div>
-    </div>
-    <div class="road">
-      <span class="goal">Road to 200 venues</span>
-      <span class="pct">162 / 200 &middot; 81%</span>
-    </div>
-    <div class="bar" role="progressbar" aria-valuenow="162" aria-valuemin="0" aria-valuemax="200" aria-label="Road to 200 venues">
-      <div class="fill"></div>
-    </div>
-    <a class="a2k-link" href="https://addictedtokaraoke.com">addictedtokaraoke.com &rarr;</a>
-  </section>
+  <div class="panel" id="panel-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+    <section class="card" aria-label="This week">
+      <div class="kicker">This Week</div>
+      <ul class="week">
+        <li>
+          <div class="day">Thu<span>Dec 3</span></div>
+          <div class="evt">Appointment in Ames <span class="t">&middot; 3:15 PM</span></div>
+        </li>
+        <li>
+          <div class="day">Fri<span>Dec 4</span></div>
+          <div class="evt">Beer &amp; Carols &mdash; Torrent Brewing, Ames <span class="t">&middot; 6:30 PM</span></div>
+        </li>
+        <li>
+          <div class="day">Wed<span>Dec 9</span></div>
+          <div class="evt">Return old phone to T-Mobile <span class="t">&middot; deadline</span></div>
+        </li>
+      </ul>
+    </section>
+  </div>
 
-  <section class="card" aria-label="Personal Website">
-    <div class="kicker">Personal Website</div>
-    <div class="stats">
-      <div class="stat"><div class="num">0</div><div class="lbl">Yesterday</div></div>
-      <div class="stat"><div class="num">0</div><div class="lbl">Today</div></div>
-      <div class="stat"><div class="num">0</div><div class="lbl">Last 7 days</div></div>
-      <div class="stat"><div class="num">0</div><div class="lbl">Last 30 days</div></div>
-    </div>
-    <div class="road">
-      <span>All-time visits</span>
-      <span class="pct">0</span>
-    </div>
-    <div class="road">
-      <span>SteveOS visits</span>
-      <span class="pct">0</span>
-    </div>
-    <div class="road">
-      <span>Most visited page</span>
-      <span class="pct">No visits recorded yet</span>
-    </div>
-    <a class="a2k-link" href="https://steven.gerbitz.org">steven.gerbitz.org &rarr;</a>
-  </section>
+  <div class="panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" hidden>
+    <section class="card" aria-label="Tasks">
+      <div class="kicker">Tasks</div>
+      <ul class="tasks">
+        <li>
+          <label class="task">
+            <input type="checkbox" data-task="tmobile-return">
+            <span>
+              <span class="task-text">Return old phone to T-Mobile</span>
+              <span class="task-due" style="display:block">Due Wed, Dec 9</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" data-task="mickeys-dec26">
+            <span>
+              <span class="task-text">Confirm Mickey&rsquo;s Bar holiday karaoke night</span>
+              <span class="task-due" style="display:block">Before Sat, Dec 26</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" data-task="sweet-melissas-dec26">
+            <span>
+              <span class="task-text">Confirm Sweet Melissa&rsquo;s Dec 26 karaoke</span>
+              <span class="task-due" style="display:block">Before Sat, Dec 26</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label class="task">
+            <input type="checkbox" data-task="studio6-decision">
+            <span>
+              <span class="task-text">Decide on the Studio 6 Cedar Rapids listing</span>
+              <span class="task-due" style="display:block">Addicted to Karaoke</span>
+            </span>
+          </label>
+        </li>
+      </ul>
+      <p class="tasks-note">Checks save on this device. Private tasks stay on the private dashboard.</p>
+    </section>
+  </div>
+
+  <div class="panel" id="panel-stats" role="tabpanel" aria-labelledby="tab-stats" hidden>
+    <section class="card" aria-label="Addicted to Karaoke">
+      <div class="kicker">Addicted to Karaoke</div>
+      <div class="stats">
+        <div class="stat"><div class="num">162</div><div class="lbl">Venues</div></div>
+        <div class="stat"><div class="num">10</div><div class="lbl">Members</div></div>
+        <div class="stat"><div class="num">27</div><div class="lbl">Events</div></div>
+        <div class="stat"><div class="num">1</div><div class="lbl">Review</div></div>
+      </div>
+      <div class="road">
+        <span class="goal">Road to 200 venues</span>
+        <span class="pct">162 / 200 &middot; 81%</span>
+      </div>
+      <div class="bar" role="progressbar" aria-valuenow="162" aria-valuemin="0" aria-valuemax="200" aria-label="Road to 200 venues">
+        <div class="fill"></div>
+      </div>
+      <a class="a2k-link" href="https://addictedtokaraoke.com">addictedtokaraoke.com &rarr;</a>
+    </section>
+
+    <section class="card" aria-label="Personal Website">
+      <div class="kicker">Personal Website</div>
+      <div class="stats">
+        <div class="stat"><div class="num">0</div><div class="lbl">Yesterday</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">Today</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">Last 7 days</div></div>
+        <div class="stat"><div class="num">0</div><div class="lbl">Last 30 days</div></div>
+      </div>
+      <div class="road">
+        <span>All-time visits</span>
+        <span class="pct">0</span>
+      </div>
+      <div class="road">
+        <span>SteveOS visits</span>
+        <span class="pct">0</span>
+      </div>
+      <div class="road">
+        <span>Most visited page</span>
+        <span class="pct">No visits recorded yet</span>
+      </div>
+      <a class="a2k-link" href="https://steven.gerbitz.org">steven.gerbitz.org &rarr;</a>
+    </section>
+  </div>
 
   <footer>
     dashboard.gerbitz.org &middot; Refreshed each morning<br>
@@ -241,6 +330,45 @@
     }
     tick();
     setInterval(tick, 30000);
+  })();
+</script>
+<script>
+  (function () {
+    var TAB_KEY = 'sgd-tab';
+    var TASK_KEY = 'sgd-tasks-v1';
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+    var panels = {};
+    tabs.forEach(function (t) { panels[t.getAttribute('data-tab')] = document.getElementById('panel-' + t.getAttribute('data-tab')); });
+
+    function show(name) {
+      tabs.forEach(function (t) {
+        var active = t.getAttribute('data-tab') === name;
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (panels[t.getAttribute('data-tab')]) panels[t.getAttribute('data-tab')].hidden = !active;
+      });
+      try { localStorage.setItem(TAB_KEY, name); } catch (e) {}
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { show(t.getAttribute('data-tab')); });
+    });
+    var saved = null;
+    try { saved = localStorage.getItem(TAB_KEY); } catch (e) {}
+    if (saved && panels[saved]) show(saved);
+
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(TASK_KEY) || '{}') || {}; } catch (e) { state = {}; }
+    document.querySelectorAll('input[data-task]').forEach(function (box) {
+      var id = box.getAttribute('data-task');
+      var label = box.closest('.task');
+      function paint() { if (label) label.classList.toggle('done', box.checked); }
+      box.checked = !!state[id];
+      paint();
+      box.addEventListener('change', function () {
+        state[id] = box.checked;
+        try { localStorage.setItem(TASK_KEY, JSON.stringify(state)); } catch (e) {}
+        paint();
+      });
+    });
   })();
 </script>
 <script>
