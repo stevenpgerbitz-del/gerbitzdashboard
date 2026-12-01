@@ -103,6 +103,8 @@
     color:var(--accent);font-weight:600;text-decoration:none;font-size:.98rem;
   }
   .a2k-link:hover{text-decoration:underline}
+  a.card-link{display:block;color:inherit;text-decoration:none}
+  a.card-link:hover .what{text-decoration:underline}
 
   footer{
     text-align:center;color:var(--ink-soft);
@@ -142,9 +144,13 @@
   </section>
 
   <section class="card" aria-label="Weather">
-    <div class="kicker">Weather &middot; Boone</div>
-    <div class="what" style="font-size:1.13rem;font-weight:600">Partly cloudy &middot; High 50&deg; &middot; Low 32&deg;</div>
-    <div class="when" style="color:var(--ink-soft);font-size:.98rem;margin-top:2px">Right now: fair, 49&deg; (feels 45&deg;) &middot; No rain expected &middot; Sunset 4:44 PM</div>
+    <a class="card-link" href="https://weather.com/us/ia/city/boone/today">
+      <div class="kicker">Weather &middot; Boone</div>
+      <div class="what" style="font-size:1.13rem;font-weight:600">Partly cloudy &middot; High 50&deg; &middot; Low 32&deg;</div>
+      <div class="when" style="color:var(--ink-soft);font-size:.98rem;margin-top:2px">Right now: fair, 49&deg; (feels 45&deg;) &middot; No rain expected</div>
+      <div class="when" style="color:var(--ink-soft);font-size:.98rem;margin-top:2px">Sunrise 7:24 AM &middot; Sunset 4:44 PM &middot; Last Quarter moon</div>
+      <div class="a2k-link" style="margin-top:10px">Detailed forecast &rarr;</div>
+    </a>
   </section>
 
   <section class="card" aria-label="This week">
