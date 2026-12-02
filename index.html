@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#faf7f1">
+<meta name="theme-color" content="#faf7f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16120e" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem('sgd-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,6 +16,7 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <style>
   :root{
+    color-scheme:light;
     --paper:#faf7f1;
     --card:#ffffff;
     --ink:#2b2620;
@@ -22,6 +25,50 @@
     --accent:#b4552d;
     --accent-soft:#f6e3d8;
     --track:#eee5d4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme:dark;
+      --paper:#16120e;
+      --card:#211a14;
+      --ink:#f2e9db;
+      --ink-soft:#bfae97;
+      --line:#3e3427;
+      --accent:#e0885c;
+      --accent-soft:#33231a;
+      --track:#2c2318;
+    }
+    :root .wx{background:linear-gradient(155deg,#2e2015 0%,#241a11 55%,#1d150e 100%)}
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --paper:#16120e;
+    --card:#211a14;
+    --ink:#f2e9db;
+    --ink-soft:#bfae97;
+    --line:#3e3427;
+    --accent:#e0885c;
+    --accent-soft:#33231a;
+    --track:#2c2318;
+  }
+  :root[data-theme="dark"] .wx{background:linear-gradient(155deg,#2e2015 0%,#241a11 55%,#1d150e 100%)}
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --paper:#faf7f1;
+    --card:#ffffff;
+    --ink:#2b2620;
+    --ink-soft:#6f6659;
+    --line:#e6ddcd;
+    --accent:#b4552d;
+    --accent-soft:#f6e3d8;
+    --track:#eee5d4;
+  }
+  :root[data-theme="light"] .wx{background:linear-gradient(155deg,#fffdf6 0%,#f6eeda 55%,#efe3cb 100%)}
+  .header-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .theme-btn{
+    cursor:pointer;font-size:1.15rem;line-height:1;color:var(--ink);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;
+    padding:8px 12px;flex:0 0 auto;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -131,7 +178,7 @@
   .task-form input{
     font:inherit;font-size:1rem;color:var(--ink);
     border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;
-    background:#fff;
+    background:var(--card);
   }
   .task-form-row{display:flex;gap:10px}
   .btn-primary{
@@ -192,7 +239,10 @@
 <div class="wrap">
 
   <header>
-    <h1>Steve&rsquo;s Day</h1>
+    <div class="header-row">
+      <h1>Steve&rsquo;s Day</h1>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch between dark and light mode">🌙</button>
+    </div>
     <p class="dateline">Tuesday, December 1, 2026</p>
     <p class="clockline">Boone, Iowa &middot; <span class="clock" id="clock"></span></p>
     <span class="stamp">Updated by Milo &middot; Tue Dec 1, 2026</span>
@@ -494,6 +544,23 @@
         form.reset();
         form.hidden = true;
         addBtn.hidden = false;
+      });
+    }
+
+    var themeBtn = document.getElementById('themeToggle');
+    function effectiveTheme() {
+      var t = document.documentElement.getAttribute('data-theme');
+      if (t) return t;
+      return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    }
+    function paintThemeBtn() { if (themeBtn) themeBtn.textContent = effectiveTheme() === 'dark' ? '☀️' : '🌙'; }
+    if (themeBtn) {
+      paintThemeBtn();
+      themeBtn.addEventListener('click', function () {
+        var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('sgd-theme', next); } catch (e) {}
+        paintThemeBtn();
       });
     }
   })();
