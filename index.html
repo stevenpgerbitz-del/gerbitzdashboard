@@ -205,7 +205,7 @@
   .road .goal{font-weight:700}
   .road .pct{color:var(--ink-soft);font-variant-numeric:tabular-nums}
   .bar{height:12px;border-radius:999px;background:var(--track);overflow:hidden}
-  .bar .fill{height:100%;width:82%;background:var(--accent);border-radius:999px}
+  .bar .fill{height:100%;width:84%;background:var(--accent);border-radius:999px}
   .a2k-link{
     display:inline-block;margin-top:14px;
     color:var(--accent);font-weight:600;text-decoration:none;font-size:.98rem;
@@ -243,9 +243,9 @@
       <h1>Steve&rsquo;s Day</h1>
       <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch between dark and light mode">🌙</button>
     </div>
-    <p class="dateline">Thursday, December 3, 2026</p>
+    <p class="dateline">Friday, December 4, 2026</p>
     <p class="clockline">Boone, Iowa &middot; <span class="clock" id="clock"></span></p>
-    <span class="stamp">Updated by Milo &middot; Thu Dec 3, 2026</span>
+    <span class="stamp">Updated by Milo &middot; Fri Dec 4, 2026</span>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Dashboard sections">
@@ -261,15 +261,15 @@
       <div class="today-item">
         <div class="today-dot" aria-hidden="true"></div>
         <div>
-          <div class="what">Appointment in Ames</div>
-          <div class="when">3:15 PM &middot; Ames</div>
+          <div class="what">Robotics Event Setup</div>
+          <div class="when">3:00 PM</div>
         </div>
       </div>
       <div class="today-item" style="margin-top:14px">
         <div class="today-dot" aria-hidden="true"></div>
         <div>
-          <div class="what">Em&rsquo;s Academic Awards</div>
-          <div class="when">6:00 PM</div>
+          <div class="what">Beer &amp; Carols</div>
+          <div class="when">6:30 PM &middot; Torrent Brewing &middot; Ames</div>
         </div>
       </div>
     </section>
@@ -278,12 +278,12 @@
       <a class="card-link" href="https://weather.com/weather/today/l/50036">
         <div class="kicker">Weather &middot; Boone</div>
         <div class="wx-main">
-          <div class="wx-temp">40&deg;</div>
+          <div class="wx-temp">53&deg;</div>
           <div class="wx-cond">
-            <div class="what" style="font-size:1.13rem;font-weight:600">Mist &middot; feels 40&deg;</div>
-            <div class="when">PM Rain today &middot; High 56&deg; &middot; Low 49&deg;</div>
-            <div class="when">Rain chance 90%</div>
-            <div class="when">Sunrise 7:26 AM &middot; Sunset 4:44 PM &middot; Waning Crescent moon</div>
+            <div class="what" style="font-size:1.13rem;font-weight:600">Mist &middot; feels 53&deg;</div>
+            <div class="when">AM Fog / PM Clouds today &middot; High 57&deg; &middot; Low 43&deg;</div>
+            <div class="when">Rain chance 20%</div>
+            <div class="when">Sunrise 7:27 AM &middot; Sunset 4:43 PM &middot; Waning Crescent moon</div>
           </div>
         </div>
         <div class="a2k-link" style="margin-top:12px">Detailed forecast &rarr;</div>
@@ -296,20 +296,24 @@
       <div class="kicker">This Week</div>
       <ul class="week">
         <li>
-          <div class="day">Thu<span>Dec 3</span></div>
-          <div class="evt">Appointment in Ames <span class="t">&middot; 3:15 PM</span></div>
-        </li>
-        <li>
-          <div class="day">Thu<span>Dec 3</span></div>
-          <div class="evt">Em&rsquo;s Academic Awards <span class="t">&middot; 6:00 PM</span></div>
+          <div class="day">Fri<span>Dec 4</span></div>
+          <div class="evt">Robotics Event Setup <span class="t">&middot; 3:00 PM</span></div>
         </li>
         <li>
           <div class="day">Fri<span>Dec 4</span></div>
           <div class="evt">Beer &amp; Carols &mdash; Torrent Brewing, Ames <span class="t">&middot; 6:30 PM</span></div>
         </li>
         <li>
+          <div class="day">Sat<span>Dec 5</span></div>
+          <div class="evt">Camel Clash Robotics Competition <span class="t">&middot; 7:15 AM</span></div>
+        </li>
+        <li>
           <div class="day">Sun<span>Dec 6</span></div>
           <div class="evt">Church in Boone <span class="t">&middot; 9:30 AM</span></div>
+        </li>
+        <li>
+          <div class="day">Wed<span>Dec 9</span></div>
+          <div class="evt">Jayde West &mdash; Birthday <span class="t">&middot; all day</span></div>
         </li>
         <li>
           <div class="day">Wed<span>Dec 9</span></div>
@@ -380,16 +384,16 @@
     <section class="card" aria-label="Addicted to Karaoke">
       <div class="kicker">Addicted to Karaoke</div>
       <div class="stats">
-        <div class="stat"><div class="num">164</div><div class="lbl">Venues</div></div>
+        <div class="stat"><div class="num">167</div><div class="lbl">Venues</div></div>
         <div class="stat"><div class="num">10</div><div class="lbl">Members</div></div>
         <div class="stat"><div class="num">27</div><div class="lbl">Events</div></div>
         <div class="stat"><div class="num">1</div><div class="lbl">Review</div></div>
       </div>
       <div class="road">
         <span class="goal">Road to 200 venues</span>
-        <span class="pct">164 / 200 &middot; 82%</span>
+        <span class="pct">167 / 200 &middot; 84%</span>
       </div>
-      <div class="bar" role="progressbar" aria-valuenow="164" aria-valuemin="0" aria-valuemax="200" aria-label="Road to 200 venues">
+      <div class="bar" role="progressbar" aria-valuenow="167" aria-valuemin="0" aria-valuemax="200" aria-label="Road to 200 venues">
         <div class="fill"></div>
       </div>
       <a class="a2k-link" href="https://addictedtokaraoke.com">addictedtokaraoke.com &rarr;</a>
@@ -400,20 +404,20 @@
       <div class="stats">
         <div class="stat"><div class="num">0</div><div class="lbl">Yesterday</div></div>
         <div class="stat"><div class="num">0</div><div class="lbl">Today</div></div>
-        <div class="stat"><div class="num">2</div><div class="lbl">Last 7 days</div></div>
-        <div class="stat"><div class="num">2</div><div class="lbl">Last 30 days</div></div>
+        <div class="stat"><div class="num">11</div><div class="lbl">Last 7 days</div></div>
+        <div class="stat"><div class="num">11</div><div class="lbl">Last 30 days</div></div>
       </div>
       <div class="road">
         <span>All-time visits</span>
-        <span class="pct">2</span>
+        <span class="pct">11</span>
       </div>
       <div class="road">
         <span>SteveOS visits</span>
-        <span class="pct">1</span>
+        <span class="pct">2</span>
       </div>
       <div class="road">
         <span>Most visited page</span>
-        <span class="pct">/steveos &middot; 1 visits</span>
+        <span class="pct">/ &middot; 3 visits</span>
       </div>
       <a class="a2k-link" href="https://steven.gerbitz.org">steven.gerbitz.org &rarr;</a>
     </section>
@@ -446,7 +450,7 @@
       </div>
       <div class="road">
         <span>Prices as of</span>
-        <span class="pct">Thu, Dec 3, 2026</span>
+        <span class="pct">Fri, Dec 4, 2026</span>
       </div>
     </section>
   </div>
